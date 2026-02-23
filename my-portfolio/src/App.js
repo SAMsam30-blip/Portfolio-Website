@@ -3,16 +3,47 @@ import emailjs from '@emailjs/browser';
 import React, { useState, useEffect } from 'react';
 import './App.css';
 import profilePic from './Profile picture.png'; 
+import orgTrackLogin from './orgtrack-login.png';
+import pastilsaDaet from './Pastil sa Daet.png';
 
 // --- 1. FIREBASE IMPORTS ---
 import { collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "firebase/firestore";
 
 function App() {
   // --- 2. STATES ---
+  const [selectedProject, setSelectedProject] = useState(null);
+
   const [repos] = useState([
-    { id: 1, name: "Viboy's Food Enterprise", description: "A collaborative web project focusing on UI/UX design and responsive layouts.", tech: ["PHP", "MySQL", "Bootstrap"], link: "#" },
-    { id: 2, name: "Student Management Portal", description: "A secure dashboard for managing student records, attendance, and grades.", tech: ["React", "Node.js", "CSS3"], link: "#" },
-    { id: 3, name: "Portfolio Prototype", description: "A high-fidelity personal portfolio featuring glassmorphism and smooth animations.", tech: ["JavaScript", "HTML5", "Animate.css"], link: "#" }
+    { 
+      id: 1, 
+      name: "Safe Spaces Act Hub", 
+      description: "An educational platform for RA 11313 (Bawal Bastos Law), providing resources on victim rights, prevention, and legal penalties.", 
+      tech: ["HTML", "CSS", "JavaScript"], 
+      link: "https://samsam30-blip.github.io/Safe-Spaces-Act-Hub/",
+      image: "https://raw.githubusercontent.com/SAMsam30-blip/Safe-Spaces-Act-Hub/main/images/logo.png" 
+    },
+    {
+      id: 2, 
+  name: "OrgTrack", 
+  description: "A Java-based system for CBPA student organizations featuring secure login, event management, and automated financial reporting. It uses a structured CSV database to ensure efficient data tracking and a user-friendly interface for managing organizational funds and activities.", 
+  tech: ["Java", "Swing", "CSV Database"], 
+  link: null, 
+  image: orgTrackLogin, 
+  docs: [
+    orgTrackLogin 
+  ]
+    },
+    { 
+      id: 3, 
+  name: "Pastil sa Daet Website UI", 
+  description: "A dynamic website for a local food business in Daet, featuring an engaging UI and a managed database system for products and inquiries.", 
+  tech: ["Java", "HTML","CSS", "MySQL Database, MyPHP"], 
+  link: null, 
+  image: pastilsaDaet, 
+  docs: [
+    pastilsaDaet 
+  ]
+    }
   ]);
 
   const [statusMessage, setStatusMessage] = useState('');
@@ -20,14 +51,11 @@ function App() {
   const [rating, setRating] = useState(5);
   const [activeSection, setActiveSection] = useState('home');
   
-  // New States for Firebase
   const [reviews, setReviews] = useState([]);
   const [reviewerName, setReviewerName] = useState("");
   const [reviewText, setReviewText] = useState("");
 
   // --- 3. EFFECTS ---
-  
-  // Real-time Firebase Listener
   useEffect(() => {
     const q = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
     const unsubscribe = onSnapshot(q, (snapshot) => {
@@ -36,7 +64,6 @@ function App() {
     return () => unsubscribe();
   }, []);
 
-  // Scroll Spy Logic
   useEffect(() => {
     const handleScroll = () => {
       const sections = ['home', 'about', 'skills', 'projects', 'contact'];
@@ -164,21 +191,52 @@ function App() {
 
       
       {/* SECTION 2: About */}
-      <section id="about" className="container py-5">
+     {/* --- Column 1: Description --- */}
+     {/* SECTION 2: About */}
+     <section id="about" className="container py-5">
         <div className="glass-panel p-5">
           <div className="row g-5">
             {/* --- Column 1: Description --- */}
             <div className="col-lg-4">
               <h3 className="text-pink mb-4 fw-bold text-uppercase" style={{ letterSpacing: '2px' }}>About Me</h3>
+              
               <p className="justify-text text-muted mb-4">
-                Today, I carry that same drive into my IT studies, especially in <strong>UI/UX design and development</strong>, where I strive to craft interfaces that feel effortless yet impactful. For me, a great design is like a well-earned merit; it reflects hard work behind the scenes and delivers excellence on the surface.
+              I am a student at Camarines Norte State College with a strong interest in technology and digital systems.
+              I am passionate about UI and UX design, especially in creating user-friendly and visually engaging interfaces. 
+              At the same time, I am also exploring databases and how data is structured and managed behind applications.
               </p>
               
-              <h5 className="h6 fw-bold mb-3">IT Areas of Interest:</h5>
+              <p className="justify-text text-muted mb-4">
+              Recently, I have developed an interest in cybersecurity, particularly in system maintenance and protection. 
+              I am curious about how systems are secured, monitored, and maintained to ensure reliability and safety. 
+              Although I am still learning in these areas, I am committed to continuously improving my skills and expanding my knowledge.
+              </p>
+
+              <p className="justify-text text-muted mb-4">
+              My personal motto is: “Try and try until you succeed.” 
+              It reminds me to stay persistent and patient as I grow in this ever-evolving field.
+              </p>
+
+              {/* LinkedIn Link */}
+              <div className="mb-4">
+                <a 
+                  href="https://www.linkedin.com/in/samantha-frondozo-9177053b2/" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="text-decoration-none d-flex align-items-center text-pink fw-bold"
+                >
+                  <i className="bi bi-linkedin fs-4 me-2"></i>
+                  <span>Connect with me on LinkedIn</span>
+                </a>
+              </div>
+
+              {/* Interests & Expertise */}
+              <h5 className="h6 fw-bold mb-3 text-dark text-uppercase" style={{ letterSpacing: '1px' }}>Interests & Expertise:</h5>
               <div className="d-flex flex-wrap gap-2">
                 <span className="badge-outline-pink">UI/UX Design</span>
                 <span className="badge-outline-pink">Web Development</span>
                 <span className="badge-outline-pink">Database Management</span>
+                <span className="badge-outline-pink">Cybersecurity</span>
               </div>
             </div>
 
@@ -193,7 +251,8 @@ function App() {
                   <h5 className="h6 fw-bold mb-0">BS Information Technology</h5>
                   <p className="text-pink small mb-1">CNSC • 2nd Year</p>
                   <p className="text-muted smaller">
-                    
+                    Exploring various IT disciplines with a focus on software development, API Integration, and UI/UX design.
+                    Exploring more about our own skills and interests to find the right path in the IT field.
                   </p>
                 </div>
 
@@ -201,7 +260,7 @@ function App() {
                   <h5 className="h6 fw-bold mb-0">Secondary Education Graduate</h5>
                   <p className="text-pink small mb-1">TVL- CSS Student at Batobalani National High School</p>
                   <p className="text-muted smaller">
-                    Finished secondary education with a focus on academics and building discipline.
+                    Getting a strong foundation in computer systems servicing, learning about hardware, software, and focusing on practical skills in It support and maintenance.
                   </p>
                 </div>
               </div>
@@ -230,9 +289,9 @@ function App() {
                     <h5 className="h6 fw-bold mb-0">Dynamic Website</h5>
                     <span className="text-muted smaller fw-bold">2024</span> 
                   </div>
-                  <p className="text-pink small mb-1">My first time creating a website.</p>
+                  <p className="text-pink small mb-1">Local Food Business Website</p>
                   <p className="text-muted smaller">
-                    It was a group task for a local food business. It was overwhelming at first, but with teamwork and exploring resources, we finished it. It made me more interested in learning design and database systems.
+                    It was a group task for a local food business. It was overwhelming at first, but with teamwork and exploring resources, we finished it.
                   </p>
                 </div>
 
@@ -241,13 +300,11 @@ function App() {
                     <h5 className="h6 fw-bold mb-0">My First Hello World</h5>
                     <span className="text-muted smaller fw-bold">2024</span> 
                   </div>
-                  <p className="text-pink small mb-1">My first task in Java Programming.</p>
+                  <p className="text-pink small mb-1">Java Programming Task</p>
                   <p className="text-muted smaller">
-                    Made me realized that IT is not just about simple encoding. It made me doubt if I was meant for this field.
+                    Made me realized that IT is not just about simple encoding. It made me doubt if I was meant for this field, but it taught me persistence.
                   </p>
                 </div>
-
-                
               </div>
             </div>
           </div>
@@ -317,26 +374,75 @@ function App() {
   </div>
 </section>
 
-      {/* SECTION 4: Projects */}
-      <section id="projects" className="container py-5">
-        <h3 className="text-dark mb-4 fw-bold">Featured Projects</h3>
-        <div className="row g-4">
-          {repos.map(repo => (
-            <div className="col-md-4" key={repo.id}>
-              <div className="glass-panel p-4 h-100 shadow-sm border-pink project-card">
-                <h4 className="h5 text-pink fw-bold">{repo.name}</h4>
-                <p className="small text-muted mb-3">{repo.description}</p>
-                <div className="mb-3">
-                  {repo.tech.map(t => (
-                    <span key={t} className="badge bg-light text-dark border me-1 small">{t}</span>
-                  ))}
+      
+      {/* SECTION 4: Projects (UPDATED FOR MODAL) */}
+      <section id="projects" className="py-5">
+        <div className="container">
+          <h2 className="sub-title mb-5 text-center text-pink fw-bold">My Projects</h2>
+          <div className="row g-4">
+          {repos.map((project) => (
+  <div className="col-md-6 col-lg-4" key={project.id}>
+    <div 
+      className="project-card-formal h-100 shadow-sm border-0 rounded-4 overflow-hidden bg-white"
+      
+      onClick={() => setSelectedProject(project)} 
+      style={{ cursor: 'pointer' }}
+    >
+                  <div className="project-image-container border-bottom" style={{ height: '200px', overflow: 'hidden' }}>
+                    <img src={project.image} alt={project.name} className="w-100 h-100 object-fit-cover transition-hover"
+                         onError={(e) => { e.target.src = 'https://via.placeholder.com/400x200?text=Project+Preview'; }} />
+                  </div>
+                  <div className="p-4 d-flex flex-column h-100">
+                    <div className="d-flex justify-content-between mb-3">
+                      <i className="bi bi-folder2-open fs-2 text-pink"></i>
+                      <i className="bi bi-eye fs-5 text-pink"></i>
+                    </div>
+                    <h3 className="fw-bold h5 text-pink">{project.name}</h3>
+                    <p className="small text-dark mb-4">{project.description}</p>
+                    <div className="mt-auto pt-2">
+                      <div className="d-flex flex-wrap gap-2 mb-3">
+                        {project.tech.map((tag, index) => (
+                          <span key={index} className="badge rounded-pill bg-light-pink text-pink px-3 border border-pink-subtle">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <button className="btn btn-pink w-100 fw-bold">View Details</button>
+                    </div>
+                  </div>
                 </div>
-                <a href={repo.link} className="text-pink small fw-bold text-decoration-none">View Details →</a>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
+
+      {/* PROJECT MODAL (NEW COMPONENT) */}
+      {selectedProject && (
+        <div className="modal-overlay" onClick={() => setSelectedProject(null)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setSelectedProject(null)}>&times;</button>
+            <img src={selectedProject.image} alt="UI Documentation" className="modal-img-docs" />
+            <div className="p-4">
+              <h2 className="text-pink fw-bold">{selectedProject.name}</h2>
+              <p className="text-dark mb-3">{selectedProject.description}</p>
+              <h5 className="fw-bold small text-dark text-uppercase">Technologies:</h5>
+              <div className="d-flex flex-wrap gap-2 mb-4">
+                {selectedProject.tech.map((t, i) => (
+                  <span key={i} className="badge bg-light text-pink border border-pink-subtle">{t}</span>
+                ))}
+              </div>
+              {selectedProject.link ? (
+                <a href={selectedProject.link} target="_blank" rel="noreferrer" className="btn btn-pink w-100">View Live Project</a>
+              ) : (
+                <div className="alert alert-secondary text-center small py-2">
+                  <i className="bi bi-camera me-2"></i> System UI: Photo Documentation Only
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* SECTION 5: Contact */}
       <section id="contact" className="container py-5">
@@ -448,6 +554,7 @@ function App() {
 
   </div>
 </section>
+
 
       <footer className="text-center py-5 text-muted border-top bg-white">
         <small>© 2026 Samantha Frondozo | All Rights Reserved.</small>

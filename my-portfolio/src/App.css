@@ -322,3 +322,186 @@ button[type="submit"] {
   background: rgba(255, 0, 128, 0.02);
   transform: translateY(-5px);
 }
+/* Glassmorphism Effect */
+.bg-glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.bg-glass:hover {
+  transform: translateY(-10px);
+  border-color: #ec5182; /* Your pink brand color */
+}
+
+.text-pink, .btn-outline-pink {
+  color: #ec5182;
+  border-color: #ec5182;
+}
+
+.bg-dark-pink {
+  background-color: rgba(236, 81, 130, 0.2);
+  color: #ec5182;
+}
+
+.btn-outline-pink:hover {
+  background-color: #ec5182;
+  color:  #ec5182;
+}
+.project-card {
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(236, 81, 130, 0.2) !important;
+}
+
+.object-fit-cover {
+  object-fit: cover;
+}
+
+.transition-hover {
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .transition-hover {
+  transform: scale(1.1); /* Zooms the image slightly on hover */
+}
+/* Brand Pink Color Variable */
+:root {
+  --brand-pink: #ff0080; /* Adjust this to your exact Samantha-pink */
+}
+
+/* Visibility Fixes */
+.text-pink {
+    color: var(--brand-pink) !important;
+}
+
+.text-dark {
+    color: #212529 !important; /* Dark grey for descriptions */
+}
+
+/* Formal Card styling */
+.project-card-formal {
+    background: #ffffff;
+    border: 1px solid rgba(255, 0, 128, 0.1) !important;
+    transition: all 0.3s ease;
+}
+
+.project-card-formal:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(255, 0, 128, 0.15) !important;
+    border-color: var(--brand-pink) !important;
+}
+
+/* Badge and Button Styling */
+.bg-light-pink {
+    background-color: rgba(255, 0, 128, 0.05);
+}
+
+.border-pink-subtle {
+    border-color: rgba(255, 0, 128, 0.2) !important;
+}
+
+.btn-pink {
+    background-color: var(--brand-pink);
+    color: white !important;
+    border: none;
+    transition: background 0.3s ease;
+}
+
+.btn-pink:hover {
+    background-color: #d6006c; /* Slightly darker pink on hover */
+    color: white !important;
+}
+
+/* --- MODAL / POP-UP STYLES --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* Dims the background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000; /* Ensures it is on top of everything */
+  padding: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.modal-card {
+  background: white;
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  border-radius: 25px;
+  overflow-y: auto; /* Scrollable for long descriptions */
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  animation: modalScale 0.3s ease-out;
+}
+
+@keyframes modalScale {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: white;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--primary-pink);
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.modal-img-docs {
+  width: 100%;
+  height: auto;
+  max-height: 350px;
+  object-fit: cover;
+  border-bottom: 4px solid var(--primary-pink);
+}
+
+/* --- SYSTEM ALERT STYLING --- */
+.alert-secondary {
+  background-color: #f8f9fa;
+  border: 1px dashed #ccc;
+  color: #666;
+  border-radius: 15px;
+  font-weight: 500;
+  padding: 15px;
+}
+
+/* --- REFINEMENT FOR PROJECT BUTTON --- */
+.btn-pink {
+    background-color: var(--primary-pink) !important;
+    color: white !important;
+    border-radius: 12px;
+    padding: 10px;
+    transition: 0.3s;
+    border: none;
+}
+
+.btn-pink:hover {
+    background-color: #e60073 !important;
+    transform: translateY(-2px);
+}
